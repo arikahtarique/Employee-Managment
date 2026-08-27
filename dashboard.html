@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Employee Management System</title>
+
+ <link rel="stylesheet" href="dashboard.css">
+
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+</head>
+
+<body>
+ <aside class="sidebar">
+ <div class="logo">
+ <div class="logo-icon">
+ <i class="fa-solid fa-users"></i>
+ </div>
+
+ <h2>EMS</h2>
+ </div>
+ <nav class="menu">
+
+ <a href="#" class="active" data-target="dashboardPage">
+ <i class="fa-solid fa-house"></i>
+ <span>Dashboard</span>
+ </a>
+
+ <a href="#" data-target="employeesPage">
+ <i class="fa-solid fa-users"></i>
+ <span>Employees</span>
+ </a>
+
+ <a href="#" data-target="addEmployeePage">
+ <i class="fa-solid fa-user-plus"></i>
+ <span>Add Employee</span>
+ </a>
+
+ <a href="#" data-target="attendancePage">
+ <i class="fa-solid fa-calendar-check"></i>
+ <span>Attendance</span>
+ </a>
+
+ <a href="#" data-target="salaryPage">
+ <i class="fa-solid fa-money-bill-wave"></i>
+ <span>Salary</span>
+ </a>
+
+ <a href="#" data-target="reportsPage">
+ <i class="fa-solid fa-chart-column"></i>
+ <span>Reports</span>
+ </a>
+
+ <a href="#" data-target="settingsPage">
+ <i class="fa-solid fa-gear"></i>
+ <span>Settings</span>
+ </a>
+
+ </nav>
+
+
+ <div class="sidebar-bottom">
+
+ <button type="button" id="themeBtn">
+ <i class="fa-solid fa-sun"></i>
+ <span>Light Mode</span>
+ </button>
+
+ <a href="index.html">
+ <i class="fa-solid fa-right-from-bracket"></i>
+ <span>Logout</span>
+ </a>
+
+ </div>
+ </aside>
+
+ <!--  MAIN CONTENT  -->
+ <main class="main-content">
+
+ <!-- DASHBOARD  -->
+ <section id="dashboardPage" class="page active">
+ <h1>Dashboard</h1>
+ <p class="page-sub">Overview of your organization</p>
+
+ <div class="cards">
+ <div class="stat-card">
+ <span class="stat-label">Total Employees</span>
+ <span class="stat-value" id="totalEmployees">0</span>
+ </div>
+ <div class="stat-card">
+ <span class="stat-label">Active Employees</span>
+ <span class="stat-value" id="activeEmployees">0</span>
+ </div>
+ <div class="stat-card">
+ <span class="stat-label">Inactive Employees</span>
+ <span class="stat-value" id="inactiveEmployees">0</span>
+ </div>
+ <div class="stat-card">
+ <span class="stat-label">Total Departments</span>
+ <span class="stat-value" id="totalDepartments">0</span>
+ </div>
+ </div>
+ <div class="charts-container">
+
+    <div class="chart-box">
+        <h3>Weekly Attendance Rate (%)</h3>
+        <canvas id="attendanceChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+        <h3>Department Workforce Breakdown</h3>
+        <canvas id="departmentChart"></canvas>
+    </div>
+<div class="chart-box">
+    <h3>Monthly Payroll Expenses ($)</h3>
+    <canvas id="payrollChart"></canvas>
+</div>
+<div class="chart-box">
+    <h3>Performance Distribution</h3>
+    <canvas id="performanceChart"></canvas>
+</div>
+</div>
+ </section>
+
+ <!-- EMPLOYEES  -->
+ <section id="employeesPage" class="page">
+ <h1>Employees</h1>
+ <p class="page-sub">View and manage employees</p>
+
+ <div class="toolbar">
+ <input type="text" id="searchInput" placeholder="Search by name, ID, department...">
+ <button class="btn-primary" id="goToAddBtn"><i class="fa-solid fa-plus"></i> Add Employee</button>
+ </div>
+
+ <div class="table-wrap">
+ <table>
+ <thead>
+ <tr>
+ <th>ID</th><th>Name</th><th>Email</th><th>Department</th>
+ <th>Position</th><th>Salary</th><th>Status</th><th>Action</th>
+ </tr>
+ </thead>
+ <tbody id="employeeTableBody"></tbody>
+ </table>
+ </div>
+ </section>
+
+ <!--  EDIT EMPLOYEE  -->
+<section id="addEmployeePage" class="page">
+ <h1 id="formTitle">Add Employee</h1>
+ <p class="page-sub">Fill in the employee details below</p>
+ 
+ <form id="employeeForm">
+ <div class="form-grid-2">
+ <div class="form-row">
+ <label>Employee ID</label>
+ <input type="text" id="empId" placeholder="e.g. E009">
+ <p class="error-msg" id="err_empId"></p>
+ </div>
+ 
+ <div class="form-row">
+ <label>Full Name</label>
+ <input type="text" id="empName" placeholder="e.g. John Smith">
+ <p class="error-msg" id="err_empName"></p>
+ </div>
+ 
+ <div class="form-row">
+ <label>Email</label>
+ <input type="text" id="empEmail" placeholder="name@nexuscorp.com">
+ <p class="error-msg" id="err_empEmail"></p>
+ </div>
+ 
+ <div class="form-row">
+ <label>Phone</label>
+ <input type="text" id="empPhone" placeholder="03001234567">
+ <p class="error-msg" id="err_empPhone"></p>
+ </div>
+ 
+ <div class="form-row">
+ <label>Department</label>
+ <input type="text" id="empDept" placeholder="e.g. IT">
+ <p class="error-msg" id="err_empDept"></p>
+ </div>
+ 
+ <div class="form-row">
+ <label>Position</label>
+ <input type="text" id="empPosition" placeholder="e.g. Developer">
+ <p class="error-msg" id="err_empPosition"></p>
+ </div>
+ 
+ <div class="form-row">
+ <label>Salary</label>
+ <input type="text" id="empSalary" placeholder="e.g. 75000">
+ <p class="error-msg" id="err_empSalary"></p>
+ </div>
+ 
+ <div class="form-row">
+ <label>Joining Date</label>
+ <input type="date" id="empJoinDate">
+ <p class="error-msg" id="err_empJoinDate"></p>
+ </div>
+ 
+ <div class="form-row">
+ <label>Status</label>
+ <select id="empStatus">
+ <option value="Active">Active</option>
+ <option value="Inactive">Inactive</option>
+ </select>
+ </div>
+ </div>
+ 
+ <div class="form-actions">
+ <button type="button" class="btn-secondary" id="cancelFormBtn">Cancel</button>
+ <button type="submit" class="btn-primary" id="submitBtn">Save Employee</button>
+ </div>
+ </form>
+ </section>
+ 
+ </select>
+ </div>
+ </form>
+ </section>
+ <!--  ATTENDANCE  -->
+ <section id="attendancePage" class="page">
+ <h1>Attendance</h1>
+ <p class="page-sub">Today's attendance status</p>
+ <div class="table-wrap">
+ <table>
+ <thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Status</th><th>Action</th></tr></thead>
+ <tbody id="attendanceTableBody"></tbody>
+ </table>
+ </div>
+ </section>
+
+ <!--  SALARY  -->
+ <section id="salaryPage" class="page">
+ <h1>Salary</h1>
+ <p class="page-sub">Payroll overview</p>
+ <div class="cards">
+ <div class="stat-card">
+ <span class="stat-label">Total Monthly Payroll</span>
+ <span class="stat-value" id="totalPayroll">0</span>
+ </div>
+ <div class="stat-card">
+ <span class="stat-label">Average Salary</span>
+ <span class="stat-value" id="avgSalary">0</span>
+ </div>
+ </div>
+ <div class="table-wrap">
+ <table>
+ <thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Salary</th></tr></thead>
+ <tbody id="salaryTableBody"></tbody>
+ </table>
+ </div>
+ </section>
+
+ <!--  REPORTS  -->
+ <section id="reportsPage" class="page">
+ <h1>Reports</h1>
+ <p class="page-sub">Summary</p>
+ <div class="cards" id="reportsCards"></div>
+ <div class="page-header">
+        <div>
+            <h1>Reports</h1>
+            <p>Employee efficiency overview</p>
+        </div>
+    </div>
+
+
+    <div class="efficiency-summary">
+
+        <div class="summary-card">
+            <div>
+                <p>Top Performer</p>
+                <h3>Syeda Arikah </h3>
+            </div>
+
+            <i class="fa-solid fa-trophy"></i>
+        </div>
+
+        <div class="summary-card">
+            <div>
+                <p>Highest Efficiency</p>
+                <h3>96%</h3>
+            </div>
+
+            <i class="fa-solid fa-arrow-trend-up"></i>
+        </div>
+
+        <div class="summary-card">
+            <div>
+                <p>Average Efficiency</p>
+                <h3>90.5%</h3>
+            </div>
+
+            <i class="fa-solid fa-chart-line"></i>
+        </div>
+
+    </div>
+
+
+    <div class="efficiency-report">
+
+        <div class="report-header">
+            <div>
+                <h2>Employee Efficiency Report</h2>
+                <p>Overall performance based on multiple factors</p>
+            </div>
+
+            <button type="button">
+                <i class="fa-solid fa-download"></i>
+                Export
+            </button>
+        </div>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Attendance</th>
+                        <th>Tasks</th>
+                        <th>Punctuality</th>
+                        <th>Performance</th>
+                        <th>Efficiency</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>
+                            <div class="employee">
+                                <div class="employee-avatar">ZF</div>
+                                <div>
+                                    <strong>Syeda Arikah</strong>
+                                    <span>IT Department</span>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>97%</td>
+                        <td>92%</td>
+                        <td>95%</td>
+                        <td>4.9 / 5</td>
+
+                        <td>
+                            <span class="efficiency high">96%</span>
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <td>
+                            <div class="employee">
+                                <div class="employee-avatar">AK</div>
+                                <div>
+                                    <strong>Areeba Ehthsham</strong>
+                                    <span>IT Department</span>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>95%</td>
+                        <td>90%</td>
+                        <td>92%</td>
+                        <td>4.8 / 5</td>
+
+                        <td>
+                            <span class="efficiency high">95%</span>
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <td>
+                            <div class="employee">
+                                <div class="employee-avatar">SM</div>
+                                <div>
+                                    <strong>Sara Malik</strong>
+                                    <span>HR Department</span>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>88%</td>
+                        <td>96%</td>
+                        <td>85%</td>
+                        <td>4.6 / 5</td>
+
+                        <td>
+                            <span class="efficiency good">91%</span>
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <td>
+                            <div class="employee">
+                                <div class="employee-avatar">HA</div>
+                                <div>
+                                    <strong>Hassan Ahmed</strong>
+                                    <span>Sales Department</span>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>82%</td>
+                        <td>84%</td>
+                        <td>78%</td>
+                        <td>4.1 / 5</td>
+
+                        <td>
+                            <span class="efficiency average">81%</span>
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <td>
+                            <div class="employee">
+                                <div class="employee-avatar">MA</div>
+                                <div>
+                                    <strong>Ali Khan</strong>
+                                    <span>IT Department</span>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>91%</td>
+                        <td>92%</td>
+                        <td>95%</td>
+                        <td>4.7 / 5</td>
+
+                        <td>
+                            <span class="efficiency good">95%</span>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <div class="performance-note">
+
+        <div>
+            <i class="fa-solid fa-circle-info"></i>
+        </div>
+
+        <div>
+            <h3>How is the efficiency score calculated?</h3>
+            <p>
+                The efficiency score combines attendance, task completion,
+                punctuality and overall performance ratings.
+            </p>
+        </div>
+
+    </div>
+
+</main>
+ </section>
+ </section>
+
+ <!--  SETTINGS  -->
+ <section id="settingsPage" class="page">
+ <h1>Settings</h1>
+ <p class="page-sub">Preferences</p>
+ <div class="placeholder-box">Settings are not part of this demo yet.</div>
+ </section>
+
+ </main>
+
+ <!--  VIEW MODAL  -->
+ <div class="modal-overlay" id="viewModal">
+ <div class="modal-box" id="viewModalContent"></div>
+ </div>
+
+ <!--DELETE CONFIRM MODAL  -->
+ <div class="modal-overlay" id="deleteModal">
+ <div class="modal-box">
+ <p>Are you sure you want to delete this employee?</p>
+ <button class="btn-primary" id="confirmDeleteBtn">Yes, Delete</button>
+ <button class="btn-secondary" id="cancelDeleteBtn">Cancel</button>
+ </div>
+ </div>
+  
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src = "dashboard.js"></script>
+
+
+</body>
+</html>
+</body>
+</html>
